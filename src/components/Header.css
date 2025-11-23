@@ -1,0 +1,164 @@
+/* ================================ */
+/* HEADER GLASS EFFECT MODERNO */
+/* ================================ */
+
+.header {
+  width: 100%;
+  margin-bottom: 0px;
+  padding: 30px 8%;        /* <<< REDUZI PARA REMOVER MARGEM EXCESSIVA */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.856);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.863);
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  animation: fadeDown 0.5s ease;
+}
+
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOGO + TEXTO */
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  transition: 0.3s;
+}
+
+.logo-container:hover .logo-img {
+  transform: scale(1.08);
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #10b981, #34d399, #059669);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineLogo 4s ease-in-out infinite alternate;
+}
+
+@keyframes shineLogo {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* NAV DESKTOP */
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  color: #084f3b;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  color: #10b981;
+  transform: translateY(-2px);
+}
+
+/* ================================ */
+/* HAMBURGER */
+/* ================================ */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #084f3b;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+/* Transform into X */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ================================ */
+/* MOBILE CONFIG */
+/* ================================ */
+
+@media (max-width: 870px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 101%;
+    right: 0;
+    background: rgba(255, 255, 255, 0.836);
+    backdrop-filter: blur(10px);
+
+    width: 60%;
+    height: 100vh;
+
+    transform: translateX(100%);
+    opacity: 0;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 40px 30px;
+    gap: 20px;
+
+    transition: 0.4s ease;
+    border-left: 1px solid rgba(255, 255, 255, 0.808);
+  }
+
+  .nav.show {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}

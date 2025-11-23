@@ -1,0 +1,403 @@
+/* ===================================================== */
+/*                        GLOBAL                        */
+/* ===================================================== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+section {
+    padding: 50px 8%;
+}
+
+.section-title {
+    font-size: 2rem;
+    color: #0c5f45;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ===================================================== */
+/*                      HERO ORGÂNICO                   */
+/* ===================================================== */
+.hero-organic {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 8% 30px;
+    min-height: calc(100vh - 60px);
+    background: linear-gradient(135deg, #e9f9ee, #f0fff7);
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 0;
+}
+
+.hero-organic-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.hero-organic-content h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: #0c5f45;
+    margin-bottom: 15px;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.hero-organic-content p {
+    font-size: 1.25rem;
+    max-width: 470px;
+    color: #2f4f4f;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    animation: fadeInUp 1.2s ease forwards;
+}
+
+.hero-organic-btn {
+    background: #0d8a62;
+    padding: 12px 30px;
+    color: white;
+    border: none;
+    font-size: 1.15rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 14px rgba(0, 128, 96, 0.28);
+}
+
+.hero-organic-btn:hover {
+    background: #0aae72;
+    transform: translateY(-4px);
+}
+
+/* Hero Image */
+.hero-organic-image {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-main-img {
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 3;
+    animation: fadeIn 1.4s ease forwards;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.hero-float {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+    bottom: 10px;
+    right: 10px;
+    z-index: 9999;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    animation: float 4s ease-in-out infinite;
+}
+
+.blob {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: #c7f2d0;
+    border-radius: 60% 40% 65% 35%;
+    filter: blur(2px);
+    z-index: 1;
+    animation: blobMove 6s ease-in-out infinite alternate;
+}
+
+/* ===================================================== */
+/*                        CARDS                          */
+/* ===================================================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card-home {
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card-home:hover {
+    transform: translateY(-6px) scale(1.03);
+}
+
+.card-home img {
+    width: 100%;
+    height: 160px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.card-home h3 {
+    margin-top: 10px;
+    color: #2d6a4f;
+}
+
+.card-home p {
+    margin-top: 5px;
+    color: #456b5c;
+}
+
+/* ===================================================== */
+/*                  CHAT NUTRICIONISTA                  */
+/* ===================================================== */
+.chat-nutri {
+    padding: 50px 8%;
+    background: #f5fff9;
+    text-align: center;
+}
+
+.chat-container {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-box {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #e9f9ee;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message {
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 80%;
+}
+
+.message.nutri {
+    background: #0d8a62;
+    color: #fff;
+    align-self: flex-start;
+}
+
+.message.user {
+    background: #c7f2d0;
+    color: #0c5f45;
+    align-self: flex-end;
+}
+
+.chat-input {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+.chat-input:focus {
+    border-color: #0d8a62;
+}
+
+/* ===================================================== */
+/*                       BENEFÍCIOS                     */
+/* ===================================================== */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.benefit-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Benefícios clicáveis */
+.clickable-card {
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.clickable-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease forwards;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: slideUp 0.3s ease forwards;
+}
+
+.close-modal {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #0d8a62;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===================================================== */
+/*                         FOOTER                         */
+/* ===================================================== */
+.footer {
+    background: #0c5f45;
+    color: #fff;
+    padding: 40px 8% 20px;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo h3 {
+    color: #10b981;
+}
+
+.footer-links a,
+.footer-social a {
+    color: #fff;
+    margin: 0 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+    color: #10b981;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    color: #d0f0dc;
+}
+
+/* ===================================================== */
+/*                       ANIMAÇÕES                        */
+/* ===================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blobMove {
+    from { border-radius: 65% 35% 60% 40%; transform: translate(0, 0) scale(1); }
+    to { border-radius: 45% 55% 40% 60%; transform: translate(15px, -10px) scale(1.05); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===================================================== */
+/*                       RESPONSIVO                       */
+/* ===================================================== */
+@media (max-width: 900px) {
+    .hero-organic {
+        text-align: center;
+    }
+
+    .hero-organic-content p {
+        margin: 0 auto 25px;
+    }
+
+    .hero-main-img {
+        width: 260px;
+        height: 260px;
+    }
+
+    .hero-float {
+        width: 110px;
+        height: 110px;
+        bottom: -10px;
+        right: 0;
+    }
+
+    .blob {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 800px) {
+    .chat-container,
+    .benefits-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nutri {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nutri-img {
+        width: 90%;
+    }
+}
