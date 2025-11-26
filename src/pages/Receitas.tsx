@@ -14,7 +14,7 @@ const receitasData: Receita[] = [
   {
     id: 1,
     titulo: "Panqueca Sem Glúten",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=800&q=80",
     ingredientes: [
       "1 xícara de farinha de arroz",
       "1 ovo",
@@ -32,7 +32,7 @@ const receitasData: Receita[] = [
   {
     id: 2,
     titulo: "Bolo Vegano de Banana",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    img: "https://tocomendo.com.br/wp-content/uploads/2018/02/bolo-de-banana-caramelada-to-comendo-isabela-mascarenhas5.png",
     ingredientes: [
       "3 bananas maduras amassadas",
       "1 xícara de farinha integral",
@@ -43,7 +43,7 @@ const receitasData: Receita[] = [
     passos: [
       "Pré-aqueça o forno a 180°C.",
       "Misture todos os ingredientes até obter uma massa homogênea.",
-      "Despeje em uma forma untada e asse por 35-40 minutos.",
+      "Despeje em uma forma untada e asse por 35–40 minutos.",
       "Deixe esfriar antes de servir.",
     ],
     categoria: "Sobremesa",
@@ -51,7 +51,7 @@ const receitasData: Receita[] = [
   {
     id: 3,
     titulo: "Salada Colorida",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    img: "https://guiadacozinha.com.br/wp-content/uploads/2019/10/salada-colorida-crocante-44486.jpg",
     ingredientes: [
       "Alface e rúcula",
       "Tomate, cenoura e beterraba",
@@ -69,7 +69,7 @@ const receitasData: Receita[] = [
   {
     id: 4,
     titulo: "Smoothie Energético",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=800&q=80",
     ingredientes: [
       "1 banana",
       "1/2 xícara de morangos",
@@ -78,7 +78,7 @@ const receitasData: Receita[] = [
     ],
     passos: [
       "Coloque todos os ingredientes no liquidificador.",
-      "Bata até obter uma consistência cremosa.",
+      "Bata até obter consistência cremosa.",
       "Sirva gelado.",
     ],
     categoria: "Café da manhã",
@@ -104,57 +104,21 @@ const receitasData: Receita[] = [
   },
   {
     id: 6,
-    titulo: "Quiche de Espinafre Vegana",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    titulo: "Quiche Vegana de Espinafre",
+    img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
     ingredientes: [
       "1 base de massa vegana",
       "1 xícara de espinafre cozido",
       "1/2 xícara de tofu amassado",
-      "Sal, pimenta e noz-moscada a gosto",
+      "Sal, pimenta e noz-moscada",
     ],
     passos: [
       "Pré-aqueça o forno a 180°C.",
       "Misture o espinafre com o tofu e temperos.",
-      "Coloque sobre a massa e asse por 25-30 minutos.",
+      "Coloque sobre a massa e asse por 25–30 minutos.",
       "Sirva morno ou frio.",
     ],
     categoria: "Sobremesa",
-  },
-  {
-    id: 7,
-    titulo: "Overnight Oats",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
-    ingredientes: [
-      "1/2 xícara de aveia",
-      "1/2 xícara de leite vegetal",
-      "1 colher de chá de sementes de chia",
-      "Frutas frescas para cobertura",
-    ],
-    passos: [
-      "Misture a aveia, leite e chia em um pote.",
-      "Deixe na geladeira durante a noite.",
-      "No dia seguinte, adicione frutas frescas e sirva.",
-    ],
-    categoria: "Café da manhã",
-  },
-  {
-    id: 8,
-    titulo: "Sopa Detox de Legumes",
-    img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
-    ingredientes: [
-      "1 cenoura",
-      "1 abobrinha",
-      "1 batata doce",
-      "Caldo de legumes caseiro",
-      "Sal e ervas a gosto",
-    ],
-    passos: [
-      "Corte os legumes em cubos.",
-      "Cozinhe no caldo até ficarem macios.",
-      "Bata no liquidificador até obter consistência cremosa.",
-      "Tempere a gosto e sirva quente.",
-    ],
-    categoria: "Almoço",
   },
 ];
 
@@ -202,7 +166,7 @@ export default function Receitas() {
             className="card-receita"
             onClick={() => setModalAberto(receita)}
           >
-            <img src={receita.img} alt={receita.titulo} />
+            <img src={receita.img} alt={receita.titulo} loading="lazy" />
             <h3>{receita.titulo}</h3>
             <span className="tag">{receita.categoria}</span>
           </div>
@@ -210,23 +174,27 @@ export default function Receitas() {
       </div>
 
       {modalAberto && (
-        <div className="modal">
-          <div className="modal-content">
+        <div className="modal" onClick={() => setModalAberto(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <span className="fechar" onClick={() => setModalAberto(null)}>
               &times;
             </span>
-            <h2>{modalAberto.titulo}</h2>
+
             <img src={modalAberto.img} alt={modalAberto.titulo} />
+
+            <h2>{modalAberto.titulo}</h2>
+
             <h3>Ingredientes</h3>
             <ul>
-              {modalAberto.ingredientes.map((ing, idx) => (
-                <li key={idx}>{ing}</li>
+              {modalAberto.ingredientes.map((i, k) => (
+                <li key={k}>{i}</li>
               ))}
             </ul>
-            <h3>Passo a Passo</h3>
+
+            <h3>Modo de Preparo</h3>
             <ol>
-              {modalAberto.passos.map((passo, idx) => (
-                <li key={idx}>{passo}</li>
+              {modalAberto.passos.map((p, k) => (
+                <li key={k}>{p}</li>
               ))}
             </ol>
           </div>

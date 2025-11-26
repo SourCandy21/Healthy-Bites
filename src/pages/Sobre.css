@@ -1,48 +1,207 @@
+/* --------------------- */
+/* SEÇÃO PRINCIPAL */
+/* --------------------- */
 .sobre {
+  width: 100%;
+  padding: 60px 8%;
+  background: #f2fbf6;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 40px 8%;
-  gap: 35px;
+  justify-content: center;
+  animation: fadeIn 0.7s ease forwards;
+}
+
+.sobre-container {
+  max-width: 1250px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* --------------------- */
+/* TÍTULO */
+/* --------------------- */
+.sobre-header {
+  text-align: center;
+}
+
+.sobre-header h2 {
+  font-size: 2.8rem;
+  color: #2d6a4f;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.sobre-header p {
+  font-size: 1.15rem;
+  color: #3f5f52;
+}
+
+/* --------------------- */
+/* CONTEÚDO */
+/* --------------------- */
+.sobre-conteudo {
+  display: flex;
+  align-items: flex-start;
+  gap: 45px;
   flex-wrap: wrap;
 }
 
-.sobre-text {
+.sobre-texto {
   flex: 1;
-  min-width: 280px;
+  min-width: 300px;
 }
 
-.sobre h2 {
-  color: #2d6a4f;
-  font-size: 2.1rem;
-  margin-bottom: 15px;
-}
-
-.sobre p {
-  font-size: 1.1rem;
-  color: #46685b;
+.sobre-texto p {
+  font-size: 1.15rem;
+  color: #3f5f52;
+  line-height: 1.7;
   margin-bottom: 18px;
 }
 
-.sobre-lista li {
-  margin-bottom: 8px;
+.sobre-texto h3 {
+  font-size: 1.8rem;
   color: #2d6a4f;
-  font-size: 1rem;
+  margin: 20px 0 15px;
+  font-weight: 600;
+}
+
+/* Destaque dos alunos */
+.devs {
+  display: block;
+  color: #1b4332;
+  font-weight: bold;
+  margin-top: 3px;
+}
+
+/* --------------------- */
+/* BENEFÍCIOS */
+/* --------------------- */
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.beneficio-card {
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.beneficio-card span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.beneficio-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* --------------------- */
+/* IMAGENS */
+/* --------------------- */
+.sobre-imagens {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .sobre-img {
-  width: 380px;
-  border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.35s ease;
 }
 
-@media (max-width: 768px) {
-  .sobre {
+.sobre-img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.05);
+}
+
+/* Maior */
+.img-principal {
+  height: 260px;
+}
+
+/* Menor */
+.img-secundaria {
+  height: 200px;
+  opacity: 0.95;
+}
+
+/* --------------------- */
+/* ANIMAÇÕES */
+/* --------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-top {
+  animation: slideTop 0.7s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideTop {
+  from { opacity: 0; transform: translateY(-25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-left {
+  animation: slideLeft 0.8s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-25px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-right {
+  animation: slideRight 0.8s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(25px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-card {
+  animation: growIn 0.9s ease forwards;
+  opacity: 0;
+}
+
+@keyframes growIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --------------------- */
+/* RESPONSIVO */
+/* --------------------- */
+@media (max-width: 900px) {
+  .sobre-conteudo {
     flex-direction: column;
-    text-align: center;
   }
 
-  .sobre-img {
-    width: 90%;
+  .sobre-imagens img {
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .sobre-header h2 {
+    font-size: 2.2rem;
   }
 }

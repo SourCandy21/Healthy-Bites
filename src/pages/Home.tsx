@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import "./Home.css";
 
+// =============== INTERFACES ===============
 interface HomeProps {
   onNavigate?: (page: string) => void;
 }
@@ -8,6 +9,7 @@ interface HomeProps {
 interface Message {
   user: boolean;
   text: string;
+  time: string;
 }
 
 interface Benefit {
@@ -16,126 +18,142 @@ interface Benefit {
   details: string;
 }
 
+// =============== COMPONENTE PRINCIPAL ===============
 const HomeEnhanced = ({ onNavigate }: HomeProps) => {
-  // ================= STATES =================
   const [messages, setMessages] = useState<Message[]>([
-    { user: false, text: "Olá! Eu sou seu nutricionista virtual. Como posso te ajudar hoje?" },
+    {
+      user: false,
+      text: "Olá! Sou seu nutricionista virtual. Como posso te ajudar hoje?",
+      time: getTime(),
+    },
   ]);
+
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [activeBenefit, setActiveBenefit] = useState<Benefit | null>(null);
 
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLDivElement | null>(null);
 
-  // ================= EFFECTS =================
-  // Scroll automático das mensagens do chat
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, typing]);
+  // =============== FUNÇÃO HORÁRIO ===============
+  function getTime() {
+    return new Date().toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
 
-  // Scroll inicial para o hero
+  // =============== SCROLL TOPO AO CARREGAR ===============
   useEffect(() => {
-    heroRef.current?.scrollIntoView({ behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
+
+    setTimeout(() => {
+      heroRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
   }, []);
 
-  // Animação de elementos ao scroll
+  // =============== ANIMAÇÃO DE ENTRADA ===============
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("animate-in");
+        entries.forEach((el) => {
+          if (el.isIntersecting) {
+            el.target.classList.add("animate-in");
+          }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.2 }
     );
+
     document.querySelectorAll(".animate-on-scroll").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  // ================= FUNÇÕES =================
+  // =============== LÓGICA DO CHAT ===============
   const sendMessage = () => {
     if (!input.trim()) return;
 
-    const userMessage: Message = { user: true, text: input };
-    setMessages((prev) => [...prev, userMessage]);
+    const userText = input;
+    setMessages((prev) => [...prev, { user: true, text: userText, time: getTime() }]);
     setInput("");
     setTyping(true);
 
     setTimeout(() => {
-      const lower = userMessage.text.toLowerCase();
-      let reply = "Perfeito! Me conte mais sobre suas preferências.";
+      const txt = userText.toLowerCase();
+      let reply = "Entendi! Pode me contar mais sobre sua alimentação?";
 
-      if (lower.includes("sem lactose")) reply = "Ótimo! Você prefere smoothies ou saladas?";
-      if (lower.includes("receita")) reply = "Claro! Prefere algo rápido ou elaborado?";
-      if (lower.includes("salada")) reply = "Eu recomendo uma salada colorida com quinoa e vegetais frescos.";
-      if (lower.includes("smoothie")) reply = "Que tal um smoothie de banana com leite de amêndoas e chia?";
+      if (txt.includes("receita")) reply = "Claro! Você prefere uma receita rápida, doce ou salgada?";
+      if (txt.includes("sem lactose")) reply = "Tenho várias sugestões sem lactose! Prefere lanche ou refeição?";
+      if (txt.includes("glúten")) reply = "Posso recomendar pratos saborosos sem glúten.";
+      if (txt.includes("salada")) reply = "Recomendo uma salada com quinoa, tomate e pepino!";
+      if (txt.includes("smoothie")) reply = "Que tal um smoothie com banana, aveia e leite vegetal?";
+      if (txt.includes("treino")) reply = "Ótimo! Posso sugerir lanches ricos em proteína.";
 
-      setMessages((prev) => [...prev, { user: false, text: reply }]);
+      setMessages((prev) => [...prev, { user: false, text: reply, time: getTime() }]);
       setTyping(false);
-    }, 1200);
+    }, 900);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") sendMessage();
   };
 
+  // =============== RECEITAS EM DESTAQUE ===============
   const featuredRecipes = [
     {
       title: "Salada Colorida",
-      desc: "Salada fresca e nutritiva para seu dia.",
-      img: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1200&q=80",
+      desc: "Refrescante e nutritiva.",
+      img: "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=1200&q=80",
     },
     {
       title: "Smoothie Energético",
-      desc: "Frutas e superalimentos combinados.",
+      desc: "Nutrição rápida.",
       img: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1200&q=80",
     },
     {
       title: "Wrap Integral",
-      desc: "Receita rápida e saudável para o almoço.",
-      img: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1200&q=80",
+      desc: "Refeição leve.",
+      img: "https://wickbold.com.br/wp-content/uploads/2021/02/IMG-7.png",
     },
   ];
 
   const benefits: Benefit[] = [
     {
       title: "Energia e disposição",
-      desc: "Receitas balanceadas que aumentam sua vitalidade diária.",
+      desc: "Receitas balanceadas para seu dia.",
       details:
-        "Ao consumir alimentos ricos em vitaminas e minerais, seu corpo tem mais energia para atividades físicas e cognitivas.",
+        "Uma boa alimentação aumenta a vitalidade e melhora o foco para as atividades diárias.",
     },
     {
       title: "Fortalece o corpo",
-      desc: "Alimentos ricos em nutrientes que fortalecem o sistema imunológico.",
+      desc: "Nutrientes para a imunidade.",
       details:
-        "Vitaminas, minerais e antioxidantes presentes em frutas, verduras e legumes ajudam a manter o corpo resistente a doenças.",
+        "Vitaminas e minerais essenciais ajudam seu corpo a funcionar perfeitamente.",
     },
     {
       title: "Sabor incrível",
-      desc: "Comidas saudáveis podem ser deliciosas e criativas.",
+      desc: "Saudável também pode ser delicioso!",
       details:
-        "Inovar nas receitas com temperos naturais, ervas e combinações de cores torna a alimentação saudável prazerosa e atrativa.",
+        "Com criatividade e ingredientes naturais, a comida saudável se torna prazerosa.",
     },
   ];
 
-  // ================= RENDER =================
+  // =============== RENDER ===============
   return (
     <>
-      {/* ================= HERO SECTION ================= */}
+      {/* HERO */}
       <section ref={heroRef} className="hero-organic animate-on-scroll">
         <div className="hero-organic-content">
           <h1>Healthy Bites</h1>
-          <p>
-            Inspire-se com receitas nutritivas, saborosas e livres de glúten e lactose. Alimentação saudável
-            nunca foi tão deliciosa!
-          </p>
-          <button className="hero-organic-btn pulse-btn" onClick={() => onNavigate?.("receitas")}>
+          <p>Receitas nutritivas, deliciosas e acessíveis para o seu dia a dia.</p>
+
+          <button className="hero-organic-btn" onClick={() => onNavigate?.("receitas")}>
             Ver Receitas
           </button>
         </div>
+
         <div className="hero-organic-image">
           <div className="blob"></div>
+
           <img
             className="hero-main-img"
             src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80"
@@ -144,68 +162,77 @@ const HomeEnhanced = ({ onNavigate }: HomeProps) => {
         </div>
       </section>
 
-      {/* ================= RECEITAS EM DESTAQUE ================= */}
+      {/* RECEITAS */}
       <section className="featured-recipes animate-on-scroll">
         <h2 className="section-title">Receitas em Destaque</h2>
+
         <div className="cards-grid">
-          {featuredRecipes.map((recipe, idx) => (
+          {featuredRecipes.map((item, i) => (
             <div
-              key={idx}
-              className="card-home animate-on-scroll clickable-card"
+              className="card-home clickable-card"
+              key={i}
               onClick={() => onNavigate?.("receitas")}
             >
-              <img src={recipe.img} alt={recipe.title} />
-              <h3>{recipe.title}</h3>
-              <p>{recipe.desc}</p>
+              <img src={item.img} alt={item.title} />
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ================= CHAT NUTRICIONISTA ================= */}
+      {/* CHAT */}
       <section className="chat-nutri animate-on-scroll">
         <h2 className="section-title">Converse com um Nutricionista</h2>
-        <div className="chat-container pulse-chat">
-          <div className="chat-box">
-            {messages.map((msg, idx) => (
-              <div key={idx} className={`message ${msg.user ? "user" : "nutri"}`}>
-                {msg.text}
+
+        <div className="chat-container">
+          <div className="chat-box" aria-live="polite" role="log">
+            {messages.map((msg, i) => (
+              <div key={i} className={`message ${msg.user ? "user" : "nutri"}`}>
+                <span className="msg-text">{msg.text}</span>
+                <span className="msg-time">{msg.time}</span>
               </div>
             ))}
-            {typing && <div className="message nutri typing">Digitando...</div>}
-            <div ref={chatEndRef}></div>
+
+            {typing && (
+              <div className="message nutri typing">
+                <div className="typing-dots"><span /><span /><span /></div>
+              </div>
+            )}
           </div>
-          <input
-            type="text"
-            className="chat-input"
-            placeholder="Digite sua mensagem..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyPress}
-          />
-          <button onClick={sendMessage} className="hero-organic-btn" style={{ marginTop: "10px" }}>
-            Enviar
-          </button>
+
+          <div className="chat-input-area">
+            <input
+              type="text"
+              maxLength={300}
+              value={input}
+              placeholder="Digite sua mensagem..."
+              onKeyDown={handleKeyPress}
+              onChange={(e) => setInput(e.target.value)}
+              aria-label="Digite sua mensagem no chat"
+              className="chat-input"
+            />
+
+            <button className="send-btn" onClick={sendMessage}>
+              Enviar
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* ================= BENEFÍCIOS ================= */}
+      {/* BENEFÍCIOS */}
       <section className="home-benefits animate-on-scroll">
         <h2 className="section-title">Por que comer saudável?</h2>
+
         <div className="benefits-grid">
-          {benefits.map((benefit, idx) => (
-            <div
-              key={idx}
-              className="benefit-card animate-on-scroll clickable-card"
-              onClick={() => setActiveBenefit(benefit)}
-            >
-              <h3>{benefit.title}</h3>
-              <p>{benefit.desc}</p>
+          {benefits.map((b, i) => (
+            <div key={i} className="benefit-card clickable-card" onClick={() => setActiveBenefit(b)}>
+              <h3>{b.title}</h3>
+              <p>{b.desc}</p>
             </div>
           ))}
         </div>
 
-        {/* Modal */}
         {activeBenefit && (
           <div className="modal-overlay" onClick={() => setActiveBenefit(null)}>
             <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -219,25 +246,20 @@ const HomeEnhanced = ({ onNavigate }: HomeProps) => {
         )}
       </section>
 
-      {/* ================= FOOTER ================= */}
+      {/* FOOTER */}
       <footer className="footer animate-on-scroll">
         <div className="footer-content">
-          <div className="footer-logo">
-            <h3>Healthyn Bites</h3>
-          </div>
+          <h2>Healthy Bites</h2>
+
           <div className="footer-links">
             <a onClick={() => onNavigate?.("home")}>Home</a>
             <a onClick={() => onNavigate?.("receitas")}>Receitas</a>
             <a onClick={() => onNavigate?.("sobre")}>Sobre Nós</a>
             <a onClick={() => onNavigate?.("nutri")}>Nutricionistas</a>
           </div>
-          <div className="footer-social">
-            <a href="#">Instagram</a>
-            <a href="#">Facebook</a>
-            <a href="#">Twitter</a>
-          </div>
         </div>
-        <p className="footer-copy">© 2025 Healthyn Bites. Todos os direitos reservados.</p>
+
+        <p className="footer-copy">© 2025 Healthy Bites. Todos os direitos reservados.</p>
       </footer>
     </>
   );

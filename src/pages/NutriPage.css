@@ -1,0 +1,205 @@
+/* Container */
+.nutri-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font-family: "Arial", sans-serif;
+  color: #333;
+}
+
+/* BANNER */
+.nutri-banner {
+  position: relative;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+}
+
+.nutri-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-text {
+  position: absolute;
+  bottom: 20px;
+  left: 25px;
+  background: rgba(0,0,0,0.45);
+  padding: 15px 20px;
+  border-radius: 12px;
+  color: white;
+}
+
+.banner-text h1 {
+  font-size: 26px;
+  margin: 0;
+}
+
+.banner-text p {
+  font-size: 14px;
+}
+
+/* COMO FUNCIONA */
+.nutri-info {
+  background: #eaf7ee;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  border-left: 6px solid #2d7d46;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.nutri-info h2 {
+  margin-bottom: 10px;
+  color: #2d7d46;
+  font-size: 24px;
+}
+
+/* BENEFÍCIOS */
+.nutri-benefits h2 {
+  color: #2d7d46;
+  margin-bottom: 20px;
+}
+
+.benefits-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.benefit-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  border-color: #2d7d46;
+}
+
+.benefit-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.benefit-card h3 {
+  color: #2d7d46;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.benefit-card p {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.benefit-card.expanded {
+  background: #f4fcf5;
+  border-color: #2d7d46;
+}
+
+.expand-info {
+  background: #eaf7ee;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  animation: fadeInfo 0.2s ease-in-out;
+}
+
+@keyframes fadeInfo {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PERGUNTAS */
+.questions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.questions-list button {
+  background: #2d7d46;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.questions-list button:hover {
+  background: #256b3d;
+}
+
+/* CHAT */
+.chat-box {
+  background: #f5f5f5;
+  height: 350px;
+  border-radius: 14px;
+  padding: 15px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.msg {
+  padding: 12px;
+  max-width: 80%;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.user-msg {
+  background: #2d7d46;
+  color: white;
+  margin-left: auto;
+}
+
+.bot-msg {
+  background: white;
+  border: 1px solid #ccc;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(6px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.chat-input {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.chat-input button {
+  background: #2d7d46;
+  color: white;
+  padding: 8px 8px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.chat-input button:hover {
+  background: #256b3d;
+}

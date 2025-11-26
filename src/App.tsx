@@ -3,7 +3,10 @@ import Header from "./components/Header";
 import Home from "./pages/Home";
 import Receitas from "./pages/Receitas";
 import Sobre from "./pages/Sobre";
+import NutriPage from "./pages/NutriPage";
 import "./App.css";
+
+
 
 function App() {
   const [pagina, setPagina] = useState("home");
@@ -17,7 +20,7 @@ function App() {
         return <Sobre />;
 
       case "nutri":  
-        return <Home onNavigate={setPagina} />;
+        return <NutriPage />;
 
       default:
         return <Home onNavigate={setPagina} />;

@@ -156,60 +156,128 @@ section {
 /* ===================================================== */
 /*                  CHAT NUTRICIONISTA                  */
 /* ===================================================== */
-.chat-nutri {
-    padding: 50px 8%;
-    background: #f5fff9;
-    text-align: center;
-}
-
 .chat-container {
-    max-width: 700px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
 .chat-box {
-    max-height: 300px;
-    overflow-y: auto;
-    padding: 15px;
-    background: #e9f9ee;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  height: 280px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding-right: 10px;
 }
 
 .message {
-    padding: 8px 12px;
-    border-radius: 12px;
-    max-width: 80%;
+  max-width: 80%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  position: relative;
 }
 
-.message.nutri {
-    background: #0d8a62;
-    color: #fff;
-    align-self: flex-start;
+.user {
+  background: #2e674e;
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 2px;
 }
 
-.message.user {
-    background: #c7f2d0;
-    color: #0c5f45;
-    align-self: flex-end;
+.nutri {
+  background: #e9f7ef;
+  color: #2f5e48;
+  border-bottom-left-radius: 2px;
+}
+
+.msg-time {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-left: 8px;
+}
+
+/* Digitando */
+.typing {
+  display: flex;
+  align-items: center;
+}
+
+.typing-dots span {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #2e674e;
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 100% { transform: scale(0.6); }
+  50% { transform: scale(1); }
+}
+
+/* INPUT DO CHAT */
+.chat-input-area {
+  display: flex;
+  gap: 10px;
 }
 
 .chat-input {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid #ccc;
-    outline: none;
-    transition: 0.3s;
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #dcdcdc;
+  outline: none;
+  transition: 0.3s;
 }
 
 .chat-input:focus {
-    border-color: #0d8a62;
+  border-color: #2e674e;
+}
+
+.send-btn {
+  padding: 10px 16px;
+  background: #2e674e;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  background: #234f3c;
+}
+/* ============================== */
+/* ANIMAÇÃO DE ENTRADA            */
+/* ============================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================== */
+/* RESPONSIVIDADE                 */
+/* ============================== */
+
+@media (max-width: 600px) {
+  .chat-container {
+    padding: 15px;
+  }
+  .chat-title {
+    font-size: 18px;
+  }
+  .chat-messages {
+    max-height: 300px;
+  }
 }
 
 /* ===================================================== */
