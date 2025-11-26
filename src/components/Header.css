@@ -70,7 +70,7 @@
 }
 
 .logo-text {
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 800;
 
   background: linear-gradient(90deg, #0cac78, #34d399, #0b6f4f);
@@ -95,12 +95,12 @@
 
 .nav {
   display: flex;
-  gap: 32px;
+  gap: 30px;
   align-items: center;
 }
 
 .nav a {
-  font-size: 1.07rem;
+  font-size: 15px;
   color: #064e3b;
   font-weight: 600;
   cursor: pointer;
@@ -118,6 +118,12 @@
   outline: none;
   transform: translateY(-2px);
 }
+.mobile-footer {
+    margin-top: auto;
+    font-size: 8px;
+    opacity: 0.6;
+    color: #064e3b;
+  }
 
 /* ======================================================= */
 /* HAMBURGUER MELHORADO – MICROINTERAÇÕES */
